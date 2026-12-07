@@ -8,7 +8,7 @@ The deck is a single self-contained HTML file with inline CSS and JavaScript. Th
 
 | File | Description |
 | --- | --- |
-| `index.html` | The full presentation (9 slides) |
+| `index.html` | The full presentation (10 slides) |
 | `logo-light.png` | Ruang Bakat logo shown on every slide |
 | `ikigai-instagram.png` | Ikigai diagram used on slide 4 |
 | `slide4-ai-work.jpg` | Background image used on slide 5 |
@@ -28,19 +28,20 @@ Open `index.html` in a modern browser (Chrome, Firefox, Safari, or Edge). Keep t
 | Click an interactive card (slides 3, 4, 6) | Open a detail popup |
 | `Esc` or click outside the popup | Close the popup |
 
-The slide counter in the top-right corner shows the current position (for example `3 / 9`).
+The slide counter in the top-right corner shows the current position (for example `3 / 10`).
 
 ## Slide outline
 
 1. **Title** - Webinar title, speaker name and role, date and time, and Zoom details
-2. **Opening** - "Bumi kita tidak pernah diam" intro with an animated solar system
-3. **Empat Revolusi** - Agricultural, Industrial, Information, and Intelligence revolutions (clickable cards with details)
-4. **Ikigai** - Ikigai diagram and the four Ikigai questions (clickable cards)
-5. **Apa yang Berubah** - What changes in the Intelligence Revolution
-6. **Individual Contributor** - Remote job examples with links to job boards (clickable cards)
-7. **Great Time to Be Alive** - Learning and creating in the AI era
-8. **Closing** - Call to action and closing message
-9. **Thank You** - Contact links (email and website). Clicking a link does not advance the slide.
+2. **Tentang Saya** - Speaker profile: role, highlights, and background
+3. **Opening** - "Bumi kita tidak pernah diam" intro with an animated solar system
+4. **Empat Revolusi** - Agricultural, Industrial, Information, and Intelligence revolutions (clickable cards with details)
+5. **Ikigai** - Ikigai diagram and the four Ikigai questions (clickable cards)
+6. **Apa yang Berubah** - What changes in the Intelligence Revolution
+7. **Individual Contributor** - Remote job examples with links to job boards (clickable cards)
+8. **Great Time to Be Alive** - Learning and creating in the AI era
+9. **Closing** - Call to action and closing message
+10. **Thank You** - Contact links (email and website). Clicking a link does not advance the slide.
 
 ## Editing the content
 
@@ -52,7 +53,7 @@ All content lives in `index.html`:
 - **Card details and links:** the `data-title`, `data-content`, and `data-link` attributes on the cards
 - **Colors and layout:** the `:root` variables (for example `--gold`) and the CSS in the `<style>` block
 
-Each slide is a `<div class="slide">` element inside the `<body>`. To add or reorder slides, copy an existing slide block. The slide counter is updated by the script at runtime, but each slide's `progress` text (for example `3 / 9`) should also be updated by hand so the static HTML stays correct.
+Each slide is a `<div class="slide">` element inside the `<body>`. To add or reorder slides, copy an existing slide block. The slide counter is updated by the script at runtime, but each slide's `progress` text (for example `3 / 10`) should also be updated by hand so the static HTML stays correct.
 
 ## Tech
 
