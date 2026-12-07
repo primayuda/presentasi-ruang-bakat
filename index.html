@@ -257,6 +257,14 @@
   .speaker-role { font-size: 0.95rem; color: #bbb; margin-top: 4px; }
   .event-info { margin-top: 40px; font-size: 1rem; color: #ccc; line-height: 1.7; }
   .event-info strong { color: #fff; }
+  .copyright {
+    position: absolute;
+    bottom: 12px;
+    left: 40px;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    z-index: 5;
+  }
 
   /* Opening */
   #slide-opening { background: #0a0a1a; }
@@ -291,7 +299,7 @@
   @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   .text-block {
     position: absolute;
-    bottom: 8%;
+    bottom: max(8%, 84px);
     left: 50%;
     transform: translateX(-50%);
     text-align: center;
@@ -315,12 +323,46 @@
 
   .nav-hint {
     position: absolute;
-    bottom: 22px;
+    bottom: 12px;
     font-size: 0.78rem;
     color: rgba(255,255,255,0.38);
     animation: pulse 2.5s infinite;
   }
   @keyframes pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.75; } }
+
+  /* Slide navigation arrows (fixed, shown beneath every slide) */
+  .slide-nav {
+    position: fixed;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 18px;
+    z-index: 30;
+  }
+  .slide-nav button {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: var(--gold);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(230,181,51,0.4);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, opacity 0.2s;
+  }
+  .slide-nav button:hover:not(:disabled) {
+    background: rgba(230,181,51,0.18);
+    border-color: var(--gold);
+  }
+  .slide-nav button:disabled {
+    opacity: 0.25;
+    cursor: default;
+  }
+  .slide-nav svg { width: 18px; height: 18px; }
   .progress {
     position: absolute;
     top: 20px;
@@ -349,6 +391,16 @@
     margin-bottom: 10px;
   }
   .ikigai-card strong { display: block; font-size: 0.95rem; color: #fff; font-weight: 500; }
+
+  /* Thank you slide */
+  .thanks-links { margin-top: 36px; font-size: 1.35rem; line-height: 2.1; color: #ddd; }
+  .thanks-link {
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(230,181,51,0.4);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .thanks-link:hover { color: #fff; border-color: var(--gold); }
 </style>
 </head>
 <body>
@@ -363,18 +415,20 @@
     <div class="title-sub">Webinar: Tantangan Kompetensi Masa Depan & Peluang Remote Job Global</div>
     <div class="speaker-block">
       <div class="speaker-name">APRITA PRIMAYUDA</div>
-      <div class="speaker-role">IT Expert & Mentor Ruang Bakat</div>
+      <div class="speaker-role">Pekerja di Bidang IT, Instruktur Scuba Diving &amp; Mentor Ruang Bakat</div>
     </div>
     <div class="event-info">
       <strong>Jumat, 11 Desember 2026</strong> &nbsp;|&nbsp; 19.00 – 21.00 WIB<br>
       Via Zoom Meeting
     </div>
     <div class="nav-hint">Tekan → atau klik untuk mulai</div>
-    <div class="progress">1 / 8</div>
+    <div class="copyright">© primayuda.dev</div>
+    <div class="progress">1 / 9</div>
   </div>
 
   <!-- 2. Opening -->
   <div class="slide" id="slide-opening">
+    <img src="logo-light.png" alt="Ruang Bakat" class="logo">
     <div class="solar-system">
       <div class="sun"></div>
       <div class="orbit orbit1"><div class="planet earth"></div></div>
@@ -388,11 +442,12 @@
       <p class="l4">Berubah adalah fitrah — karena alam semesta sendiri selalu dalam gerak.</p>
     </div>
     <div class="nav-hint">Tekan → atau klik untuk lanjut</div>
-    <div class="progress">2 / 8</div>
+    <div class="progress">2 / 9</div>
   </div>
 
   <!-- 3. Empat Revolusi -->
   <div class="slide slide-content" style="justify-content: flex-start; padding-top: 50px;">
+    <img src="logo-light.png" alt="Ruang Bakat" class="logo">
     <h2 style="margin-bottom: 30px;">Empat Revolusi yang Mengubah<br><span>Cara Kita Hidup & Bekerja</span></h2>
     
     <div class="timeline">
@@ -427,13 +482,14 @@
     </div>
 
     <div class="nav-hint">Klik card untuk penjelasan · Tekan → untuk lanjut</div>
-    <div class="progress">3 / 8</div>
+    <div class="progress">3 / 9</div>
   </div>
 
 <!-- 5. Ikigai -->
   <div class="slide slide-content" style="justify-content: flex-start; padding-top: 40px;">
+    <img src="logo-light.png" alt="Ruang Bakat" class="logo">
     <h2 style="margin-bottom: 20px;">Ikigai sebagai Kompas<br><span>di Tengah Perubahan</span></h2>
-    <img src="ikigai-instagram.png" alt="Ikigai Diagram" style="max-width: 82%; max-height: 58vh; border-radius: 12px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); margin-bottom: 22px;">
+    <img src="ikigai-instagram.png" alt="Ikigai Diagram" style="max-width: 82%; max-height: 52vh; border-radius: 12px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); margin-bottom: 22px;">
     
     <div class="ikigai-cards" style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; max-width: 960px;">
       <div class="ikigai-card" data-title="What you love to do" data-content="Aktivitas yang membuatmu merasa hidup. Di era AI, ini menjadi bahan bakar untuk terus belajar dan beradaptasi.">
@@ -455,11 +511,12 @@
     </div>
 
     <div class="nav-hint">Klik card untuk detail · Tekan → untuk lanjut</div>
-    <div class="progress">4 / 8</div>
+    <div class="progress">4 / 9</div>
   </div>
 
   <!-- 4. Apa yang Berubah -->
   <div class="slide slide-content" style="position: relative; overflow: hidden; padding: 0;">
+    <img src="logo-light.png" alt="Ruang Bakat" class="logo">
     <img src="slide4-ai-work.jpg" alt="AI and Work" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.38; z-index: 0;">
     <div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 70px 90px; text-align: center; background: linear-gradient(to bottom, rgba(15,21,32,0.45), rgba(15,21,32,0.82));">
       <h2 style="margin-bottom: 36px; font-size: 2.7rem;">Apa yang Berubah di Era<br><span>Intelligence Revolution?</span></h2>
@@ -471,7 +528,7 @@
       </ul>
     </div>
     <div class="nav-hint" style="z-index: 2;">Tekan → atau klik untuk lanjut</div>
-    <div class="progress" style="z-index: 2;">5 / 8</div>
+    <div class="progress" style="z-index: 2;">5 / 9</div>
   </div>
 
   <!-- Modal for Ikigai cards -->
@@ -485,8 +542,9 @@
 
   <!-- 6. Individual Contributor -->
   <div class="slide slide-content" style="justify-content: flex-start; padding-top: 50px;">
+    <img src="logo-light.png" alt="Ruang Bakat" class="logo">
     <h2 style="margin-bottom: 24px;">Everybody Can Be an<br><span>Entrepreneur / Individual Contributor</span></h2>
-    <ul style="margin-bottom: 30px;">
+    <ul style="margin-bottom: 18px; line-height: 1.65;">
       <li>Batas antara karyawan dan entrepreneur semakin tipis.</li>
       <li>Perusahaan membutuhkan orang yang bisa bekerja seperti entrepreneur: mandiri, proaktif, dan fokus pada hasil.</li>
       <li>Peluang remote job global membuka ruang lebih besar untuk menjadi individual contributor yang bernilai tinggi.</li>
@@ -520,11 +578,12 @@
     </div>
 
     <div class="nav-hint">Klik card untuk contoh detail · Tekan → untuk lanjut</div>
-    <div class="progress">6 / 8</div>
+    <div class="progress">6 / 9</div>
   </div>
 
   <!-- 7. Great Time to Be Alive -->
   <div class="slide slide-content">
+    <img src="logo-light.png" alt="Ruang Bakat" class="logo">
     <h2>Great Time to Be Alive</h2>
     <ul>
       <li>Kita bisa belajar hampir apa saja (dengan bantuan AI).</li>
@@ -532,11 +591,12 @@
       <li>Tantangan kompetensi masa depan bukan soal “menguasai semua tools”, tapi soal <strong>mindset + kemampuan belajar cepat + kemampuan menciptakan nilai</strong>.</li>
     </ul>
     <div class="nav-hint">Tekan → atau klik untuk lanjut</div>
-    <div class="progress">7 / 8</div>
+    <div class="progress">7 / 9</div>
   </div>
 
   <!-- 8. Closing -->
   <div class="slide slide-content">
+    <img src="logo-light.png" alt="Ruang Bakat" class="logo">
     <h2>Closing – <span>Ajakan untuk Siap</span></h2>
     <ul>
       <li>Perubahan tidak akan berhenti.</li>
@@ -547,16 +607,43 @@
     </div>
     <div class="placeholder" style="margin-top: 30px;">[Placeholder: Call to Action spesifik untuk peserta webinar]</div>
     <div class="nav-hint">Tekan ← untuk kembali</div>
-    <div class="progress">8 / 8</div>
+    <div class="progress">8 / 9</div>
+  </div>
+
+  <!-- 9. Thank You -->
+  <div class="slide slide-content">
+    <img src="logo-light.png" alt="Ruang Bakat" class="logo">
+    <h2>Terima Kasih <span>– Thank You</span></h2>
+    <p style="font-size: 1.35rem; color: #ccc;">Mari terhubung dan lanjutkan diskusinya.</p>
+    <div class="thanks-links">
+      <div>✉ <a class="thanks-link" href="mailto:hello@primayuda.dev">hello@primayuda.dev</a></div>
+      <div>🌐 <a class="thanks-link" href="https://primayuda.dev" target="_blank" rel="noopener">primayuda.dev</a></div>
+    </div>
+    <div class="nav-hint">Tekan ← untuk kembali</div>
+    <div class="progress">9 / 9</div>
+  </div>
+
+  <!-- Slide navigation arrows -->
+  <div class="slide-nav" id="slide-nav">
+    <button type="button" id="nav-prev" tabindex="-1" aria-label="Slide sebelumnya">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button type="button" id="nav-next" tabindex="-1" aria-label="Slide berikutnya">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
   </div>
 
   <script>
     const slides = document.querySelectorAll('.slide');
+    const navPrev = document.getElementById('nav-prev');
+    const navNext = document.getElementById('nav-next');
     let current = 0;
 
     function showSlide(index) {
       slides.forEach(s => s.classList.remove('active'));
       slides[index].classList.add('active');
+      navPrev.disabled = index === 0;
+      navNext.disabled = index === slides.length - 1;
       document.querySelectorAll('.progress').forEach(p => {
         p.textContent = `${index + 1} / ${slides.length}`;
       });
@@ -589,6 +676,25 @@
       if (e.key === 'ArrowLeft') prev();
     });
     document.addEventListener('click', next);
+
+    // Contact links on the Thank You slide: stop the click from reaching the
+    // "click to advance" handler. The link's own action (mail app / new tab) still happens.
+    document.querySelectorAll('.thanks-link').forEach(a => {
+      a.addEventListener('click', (e) => e.stopPropagation());
+    });
+
+    // Arrow buttons: stop the click from reaching the document-level "click to advance"
+    // handler (otherwise a single click would move two slides). Mousedown is cancelled so the
+    // buttons never keep focus, which keeps Space/Enter on the keyboard handler only.
+    const slideNav = document.getElementById('slide-nav');
+    slideNav.addEventListener('mousedown', (e) => e.preventDefault());
+    slideNav.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const btn = e.target.closest('button');
+      if (btn === navPrev) prev();
+      else if (btn === navNext) next();
+    });
+    navPrev.disabled = true;
 
     // Ikigai modal
     const modal = document.getElementById('ikigai-modal');
