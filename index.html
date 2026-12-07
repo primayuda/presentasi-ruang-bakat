@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perubahan Itu Konstan – Webinar Ruang Bakat</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+  body {
+    background: #0f1520;
+    color: #fff;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 100px;
+    text-align: center;
+    height: 100vh;
+    width: 100vw;
+  }
+  .slide.active { display: flex; }
+
+  :root {
+    --gold: #E6B533;
+    --gold-dark: #B07F18;
+    --navy: #161D2D;
+    --navy-deep: #0f1520;
+    --cream: #FAF8F3;
+  }
+
+  /* Shared content slide styles */
+  .slide-content {
+    background: linear-gradient(160deg, #0f1520 0%, #1a2340 60%, #0f1520 100%);
+  }
+  .slide h2 {
+    font-size: 2.6rem;
+    font-weight: 600;
+    margin-bottom: 40px;
+    color: #fff;
+    letter-spacing: -0.5px;
+  }
+  .slide h2 span { color: var(--gold); }
+  .slide ul, .slide .points {
+    list-style: none;
+    font-size: 1.35rem;
+    line-height: 1.8;
+    max-width: 820px;
+    text-align: left;
+  }
+  .slide li {
+    margin: 18px 0;
+    padding-left: 24px;
+    position: relative;
+  }
+  .slide li::before {
+    content: "▸";
+    color: var(--gold);
+    position: absolute;
+    left: 0;
+  }
+  .timeline {
+    position: relative;
+    width: 80%;
+    max-width: 900px;
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0 50px;
+  }
+  .timeline-line {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(230,181,51,0.25);
+    overflow: hidden;
+  }
+  .timeline-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0;
+    background: var(--gold);
+  }
+  .timeline-point::before {
+    content: '';
+    display: block;
+    width: 16px;
+    height: 16px;
+    background: #333;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    margin: 0 auto 10px;
+  }
+  @keyframes drawLine {
+    to { width: 100%; }
+  }
+  @keyframes lightPoint {
+    to {
+      background: var(--gold);
+      box-shadow: 0 0 0 6px rgba(230,181,51,0.15), 0 0 12px rgba(230,181,51,0.4);
+    }
+  }
+  .timeline.animate .timeline-line::after {
+    animation: drawLine 2.4s ease-out 0.3s forwards;
+  }
+  .timeline.animate .timeline-point:nth-child(2)::before { animation: lightPoint 0.4s ease 0.8s forwards; }
+  .timeline.animate .timeline-point:nth-child(3)::before { animation: lightPoint 0.4s ease 1.4s forwards; }
+  .timeline.animate .timeline-point:nth-child(4)::before { animation: lightPoint 0.4s ease 2.0s forwards; }
+  .timeline.animate .timeline-point:nth-child(5)::before { animation: lightPoint 0.4s ease 2.6s forwards; }
+  .timeline-point span {
+    font-size: 0.9rem;
+    color: #e0e0e0;
+    font-weight: 500;
+  }
+
+  .revolution-cards {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1000px;
+  }
+  .rev-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 18px 16px 16px;
+    min-width: 210px;
+    max-width: 230px;
+    min-height: 200px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .rev-card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(230,181,51,0.3);
+  }
+  .rev-icon {
+    width: 36px;
+    height: 36px;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .example-cards {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 900px;
+    margin-top: 10px;
+  }
+  .example-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 16px 18px;
+    min-width: 210px;
+    max-width: 250px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  }
+  .example-card:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(230,181,51,0.4);
+    transform: translateY(-2px);
+  }
+  .example-card strong {
+    display: block;
+    color: var(--gold);
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .example-card span {
+    font-size: 0.78rem;
+    color: #aaa;
+  }
+  .rev-card strong {
+    display: block;
+    color: var(--gold);
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .rev-card p {
+    font-size: 0.85rem;
+    color: #ddd;
+    line-height: 1.45;
+  }
+
+  /* Title Slide */
+  #slide-title {
+    background: linear-gradient(160deg, #0f1520 0%, #1a2340 50%, #0f1520 100%);
+    position: relative;
+    overflow: hidden;
+    justify-content: center;
+    padding-top: 100px;
+    padding-bottom: 60px;
+  }
+  #slide-title::before {
+    content: '';
+    position: absolute;
+    top: -15%; right: -8%;
+    width: 480px; height: 480px;
+    background: radial-gradient(circle, rgba(230,181,51,0.12), transparent 70%);
+    border-radius: 50%;
+  }
+  .logo {
+    position: absolute;
+    top: 28px;
+    left: 40px;
+    height: 42px;
+    z-index: 5;
+  }
+  .brand-text {
+    position: absolute;
+    top: 78px;
+    left: 40px;
+    font-size: 0.85rem;
+    letter-spacing: 1.8px;
+    color: var(--gold);
+    font-weight: 600;
+    z-index: 5;
+  }
+  .title-main {
+    font-size: 4.2rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+  .title-main .highlight { color: var(--gold); }
+  .title-sub {
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: #aaa;
+    margin-bottom: 40px;
+    max-width: 720px;
+  }
+  .speaker-name { font-size: 1.6rem; font-weight: 700; color: var(--gold); }
+  .speaker-role { font-size: 0.95rem; color: #bbb; margin-top: 4px; }
+  .event-info { margin-top: 40px; font-size: 1rem; color: #ccc; line-height: 1.7; }
+  .event-info strong { color: #fff; }
+
+  /* Opening */
+  #slide-opening { background: #0a0a1a; }
+  .solar-system {
+    position: relative;
+    width: 100%;
+    height: 48%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sun {
+    width: 80px; height: 80px;
+    background: radial-gradient(circle, #ffeb3b, #E6B533);
+    border-radius: 50%;
+    box-shadow: 0 0 70px #E6B533, 0 0 120px #B07F18;
+    position: absolute; z-index: 2;
+  }
+  .orbit {
+    position: absolute;
+    border: 1px solid rgba(230,181,51,0.18);
+    border-radius: 50%;
+    animation: spin linear infinite;
+  }
+  .planet { position: absolute; border-radius: 50%; top: 50%; left: 0; transform: translateY(-50%); }
+  .earth { width: 18px; height: 18px; background: #4fc3f7; }
+  .mars { width: 14px; height: 14px; background: #e57373; }
+  .jupiter { width: 28px; height: 28px; background: #ffb74d; }
+  .orbit1 { width: 200px; height: 200px; animation-duration: 14s; }
+  .orbit2 { width: 320px; height: 320px; animation-duration: 22s; }
+  .orbit3 { width: 460px; height: 460px; animation-duration: 36s; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .text-block {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    max-width: 880px;
+    z-index: 10;
+    width: 92%;
+  }
+  .text-block p {
+    font-size: 1.75rem;
+    margin: 10px 0;
+    opacity: 0;
+    animation: fadeUp 1.2s ease forwards;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.8);
+  }
+  .text-block .l1 { animation-delay: 2.2s; color: #fff; }
+  .text-block .l2 { animation-delay: 3.6s; color: #fff; }
+  .text-block .l3 { animation-delay: 5s; font-size: 2.1rem; font-weight: 700; color: #fff; }
+  .text-block .l3 span { color: var(--gold); }
+  .text-block .l4 { animation-delay: 6.8s; font-size: 1.25rem; color: #e0e0e0; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .nav-hint {
+    position: absolute;
+    bottom: 22px;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.38);
+    animation: pulse 2.5s infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.75; } }
+  .progress {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.35);
+    z-index: 20;
+  }
+  .ikigai-card {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 14px 16px;
+    min-width: 190px;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-align: left;
+  }
+  .ikigai-card:hover {
+    background: rgba(255,255,255,0.05);
+  }
+  .ikigai-card .card-color {
+    width: 40px;
+    height: 4px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+  }
+  .ikigai-card strong { display: block; font-size: 0.95rem; color: #fff; font-weight: 500; }
+</style>
+</head>
+<body>
+  <!-- 1. Title -->
+  <div class="slide active" id="slide-title">
+    <img src="logo-light.png" alt="Ruang Bakat" class="logo">
+    <div class="brand-text">WEBINAR RUANG BAKAT</div>
+    <div class="title-main">
+      Perubahan Itu Konstan:<br>
+      <span class="highlight">Siapkan Kompetensi di Era<br>Intelligence Revolution</span>
+    </div>
+    <div class="title-sub">Webinar: Tantangan Kompetensi Masa Depan & Peluang Remote Job Global</div>
+    <div class="speaker-block">
+      <div class="speaker-name">APRITA PRIMAYUDA</div>
+      <div class="speaker-role">IT Expert & Mentor Ruang Bakat</div>
+    </div>
+    <div class="event-info">
+      <strong>Jumat, 11 Desember 2026</strong> &nbsp;|&nbsp; 19.00 – 21.00 WIB<br>
+      Via Zoom Meeting
+    </div>
+    <div class="nav-hint">Tekan → atau klik untuk mulai</div>
+    <div class="progress">1 / 8</div>
+  </div>
+
+  <!-- 2. Opening -->
+  <div class="slide" id="slide-opening">
+    <div class="solar-system">
+      <div class="sun"></div>
+      <div class="orbit orbit1"><div class="planet earth"></div></div>
+      <div class="orbit orbit2"><div class="planet mars"></div></div>
+      <div class="orbit orbit3"><div class="planet jupiter"></div></div>
+    </div>
+    <div class="text-block">
+      <p class="l1">Bumi kita tidak pernah diam.</p>
+      <p class="l2">Tata surya juga terus bergerak.</p>
+      <p class="l3"><span>Change is constant.</span><br>Be comfortable with changes.</p>
+      <p class="l4">Berubah adalah fitrah — karena alam semesta sendiri selalu dalam gerak.</p>
+    </div>
+    <div class="nav-hint">Tekan → atau klik untuk lanjut</div>
+    <div class="progress">2 / 8</div>
+  </div>
+
+  <!-- 3. Empat Revolusi -->
+  <div class="slide slide-content" style="justify-content: flex-start; padding-top: 50px;">
+    <h2 style="margin-bottom: 30px;">Empat Revolusi yang Mengubah<br><span>Cara Kita Hidup & Bekerja</span></h2>
+    
+    <div class="timeline">
+      <div class="timeline-line"></div>
+      <div class="timeline-point"><span>Agricultural</span></div>
+      <div class="timeline-point"><span>Industrial</span></div>
+      <div class="timeline-point"><span>Information</span></div>
+      <div class="timeline-point"><span>Intelligence</span></div>
+    </div>
+
+    <div class="revolution-cards">
+      <div class="rev-card" data-title="Agricultural Revolution" data-content="Manusia mulai menetap dan muncul spesialisasi. Bagi pencari kerja hari ini: fondasi berpikir jangka panjang dan kemampuan membangun sesuatu dari nol masih relevan — terutama dalam membangun karier yang berkelanjutan.">
+        <svg class="rev-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M12 12c0-5 3-8 6-10"/><path d="M12 12c0-5-3-8-6-10"/><path d="M7 22h10"/></svg>
+        <strong>Agricultural Revolution</strong>
+        <p>Harnessing nature to cultivate food and build the foundations of civilization.<br><em>Abundance of food and basic needs.</em></p>
+      </div>
+      <div class="rev-card" data-title="Industrial Revolution" data-content="Lahir sistem 9–5, kantor, hierarki, dan manajemen modern. Bagi pencari kerja: struktur kerja yang kita kenal hari ini berasal dari sini. Yang perlu disiapkan sekarang adalah kemampuan bekerja di luar struktur kaku tersebut.">
+        <svg class="rev-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <strong>Industrial Revolution</strong>
+        <p>Mechanizing production to drive efficiency, scale, and economic growth.<br><em>Abundance of goods and services.</em></p>
+      </div>
+      <div class="rev-card" data-title="Information Revolution" data-content="Internet, digitalisasi, dan remote work. Bagi pencari kerja: ini membuka peluang kerja global. Kompetensi digital dasar + kemampuan berkolaborasi jarak jauh menjadi syarat minimum.">
+        <svg class="rev-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <strong>Information Revolution</strong>
+        <p>Connecting the world through data, computing, and digital networks.<br><em>Global distribution of knowledge.</em></p>
+      </div>
+      <div class="rev-card" data-title="Intelligence Revolution (AI)" data-content="Yang sedang terjadi sekarang. AI mengubah cara kita berpikir, bekerja, dan menciptakan nilai. Bagi pencari kerja: yang paling berharga adalah kemampuan beradaptasi, berpikir kritis, dan menciptakan nilai — bukan hanya mengoperasikan tools.">
+        <svg class="rev-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a8 8 0 0 1 8 8c0 3-2 5-3.5 6.5V19a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-2.5C6 15 4 13 4 10a8 8 0 0 1 8-8z"/><path d="M9 22h6"/></svg>
+        <strong>Intelligence Revolution (AI)</strong>
+        <p>Augmenting human potential with intelligent systems and autonomous capabilities.<br><em>Global access to augmented intelligence.</em></p>
+      </div>
+    </div>
+
+    <div class="nav-hint">Klik card untuk penjelasan · Tekan → untuk lanjut</div>
+    <div class="progress">3 / 8</div>
+  </div>
+
+<!-- 5. Ikigai -->
+  <div class="slide slide-content" style="justify-content: flex-start; padding-top: 40px;">
+    <h2 style="margin-bottom: 20px;">Ikigai sebagai Kompas<br><span>di Tengah Perubahan</span></h2>
+    <img src="ikigai-instagram.png" alt="Ikigai Diagram" style="max-width: 82%; max-height: 58vh; border-radius: 12px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); margin-bottom: 22px;">
+    
+    <div class="ikigai-cards" style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; max-width: 960px;">
+      <div class="ikigai-card" data-title="What you love to do" data-content="Aktivitas yang membuatmu merasa hidup. Di era AI, ini menjadi bahan bakar untuk terus belajar dan beradaptasi.">
+        <div class="card-color" style="background:#f8c8d4;"></div>
+        <strong>What you love to do</strong>
+      </div>
+      <div class="ikigai-card" data-title="What you’re good at" data-content="Kekuatan dan keterampilanmu. Di Intelligence Revolution, kemampuan berpikir, problem-solving, dan belajar cepat semakin bernilai.">
+        <div class="card-color" style="background:#a8d5ba;"></div>
+        <strong>What you’re good at</strong>
+      </div>
+      <div class="ikigai-card" data-title="What the world needs" data-content="Kontribusi yang bisa kamu berikan. Perusahaan dan remote job global semakin butuh individual contributor yang menciptakan nilai.">
+        <div class="card-color" style="background:#a0c4e8;"></div>
+        <strong>What the world needs</strong>
+      </div>
+      <div class="ikigai-card" data-title="What you can make money doing" data-content="Cara yang berkelanjutan untuk menghasilkan. Peluang remote job membuka ruang lebih besar untuk mendapatkan penghasilan dari irisan kompetensi ini.">
+        <div class="card-color" style="background:#e8d5a3;"></div>
+        <strong>What you can make money doing</strong>
+      </div>
+    </div>
+
+    <div class="nav-hint">Klik card untuk detail · Tekan → untuk lanjut</div>
+    <div class="progress">4 / 8</div>
+  </div>
+
+  <!-- 4. Apa yang Berubah -->
+  <div class="slide slide-content" style="position: relative; overflow: hidden; padding: 0;">
+    <img src="slide4-ai-work.jpg" alt="AI and Work" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.38; z-index: 0;">
+    <div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 70px 90px; text-align: center; background: linear-gradient(to bottom, rgba(15,21,32,0.45), rgba(15,21,32,0.82));">
+      <h2 style="margin-bottom: 36px; font-size: 2.7rem;">Apa yang Berubah di Era<br><span>Intelligence Revolution?</span></h2>
+      <ul style="font-size: 1.4rem; text-align: left; max-width: 780px; line-height: 1.75;">
+        <li>Pekerjaan rutin semakin diambil alih AI — yang tersisa adalah pekerjaan yang butuh penilaian, kreativitas, dan keputusan.</li>
+        <li>Skill yang paling berharga bergeser: dari “bisa mengoperasikan tools” menjadi “bisa berpikir, beradaptasi, dan menciptakan nilai”.</li>
+        <li>Perusahaan semakin mencari <strong>individual contributor</strong> yang bisa bekerja mandiri dan fokus pada hasil.</li>
+        <li><strong>Personal branding</strong> menjadi sangat penting — di era remote & AI, orang harus bisa menunjukkan keunikan dan hasil kerjanya secara jelas.</li>
+      </ul>
+    </div>
+    <div class="nav-hint" style="z-index: 2;">Tekan → atau klik untuk lanjut</div>
+    <div class="progress" style="z-index: 2;">5 / 8</div>
+  </div>
+
+  <!-- Modal for Ikigai cards -->
+  <div id="ikigai-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:100; align-items:center; justify-content:center;">
+    <div style="background:#1a2340; color:#fff; max-width:520px; width:90%; padding:28px; border-radius:16px; position:relative; border:1px solid rgba(230,181,51,0.3);">
+      <button id="close-modal" style="position:absolute; top:12px; right:16px; background:none; border:none; color:#aaa; font-size:1.6rem; cursor:pointer;">×</button>
+      <h3 id="modal-title" style="color:var(--gold); margin-bottom:12px; font-size:1.5rem;"></h3>
+      <p id="modal-content" style="line-height:1.6; color:#ddd;"></p>
+    </div>
+  </div>
+
+  <!-- 6. Individual Contributor -->
+  <div class="slide slide-content" style="justify-content: flex-start; padding-top: 50px;">
+    <h2 style="margin-bottom: 24px;">Everybody Can Be an<br><span>Entrepreneur / Individual Contributor</span></h2>
+    <ul style="margin-bottom: 30px;">
+      <li>Batas antara karyawan dan entrepreneur semakin tipis.</li>
+      <li>Perusahaan membutuhkan orang yang bisa bekerja seperti entrepreneur: mandiri, proaktif, dan fokus pada hasil.</li>
+      <li>Peluang remote job global membuka ruang lebih besar untuk menjadi individual contributor yang bernilai tinggi.</li>
+    </ul>
+
+    <div class="example-cards">
+      <div class="example-card" data-title="Freelance Product Designer" data-content="Banyak perusahaan global merekrut product designer secara remote sebagai individual contributor. Contoh nyata bisa dilihat di We Work Remotely dan LandEarly. Mereka bekerja langsung dengan founder atau product lead, dinilai dari hasil desain." data-link="https://weworkremotely.com/remote-jobs-product-designer">
+        <strong>Freelance Product Designer</strong>
+        <span>Remote · Individual Contributor</span>
+      </div>
+      <div class="example-card" data-title="Independent Data Analyst" data-content="Data analyst yang bekerja sebagai contractor atau fractional role. Banyak posisi remote di Upwork dan platform freelance lainnya. Mereka membantu beberapa perusahaan sekaligus, fokus pada insight yang bisa ditindaklanjuti." data-link="https://realanalystjobs.com/jobs/freelance-data-analyst-jobs">
+        <strong>Independent Data Analyst</strong>
+        <span>Remote · Multi-client</span>
+      </div>
+      <div class="example-card" data-title="AI Automation Specialist" data-content="Orang yang membantu bisnis mengotomatisasi proses menggunakan AI tools (n8n, Zapier, Make, Claude). Contoh nyata bisa dilihat di Himalayas. Dinilai dari efisiensi yang berhasil diciptakan." data-link="https://remoteai.io/find-work/ai-automation-specialist">
+        <strong>AI Automation Specialist</strong>
+        <span>Remote · High-value output</span>
+      </div>
+      <div class="example-card" data-title="Freelance Content Writer" data-content="Penulis konten yang bekerja sebagai individual contributor untuk berbagai klien global. Banyak posisi remote di Content Writing Jobs, WritersWeekly, dan platform freelance. Dinilai dari kualitas tulisan dan kemampuan memenuhi deadline." data-link="https://contentwritingjobs.com/">
+        <strong>Freelance Content Writer</strong>
+        <span>Remote · Multi-client</span>
+      </div>
+      <div class="example-card" data-title="Remote Software Engineer (Contractor)" data-content="Software engineer yang bekerja sebagai contractor atau fractional role untuk startup dan perusahaan global. Banyak posisi remote di We Work Remotely. Fokus pada delivery fitur, bukan jam kerja." data-link="https://www.freelancermap.com/projects?query=software+engineer&workplace=remote">
+        <strong>Remote Software Engineer</strong>
+        <span>Remote · Contractor</span>
+      </div>
+      <div class="example-card" data-title="Customer Success Manager" data-content="CSM yang bekerja remote sebagai individual contributor, fokus pada retensi dan ekspansi pelanggan. Banyak posisi worldwide di TrulyRemoteWork dan WantRemote. Dinilai dari hasil (churn reduction, expansion revenue), bukan kehadiran." data-link="https://trulyremotework.com/remote-customer-success-jobs-worldwide">
+        <strong>Customer Success Manager</strong>
+        <span>Remote · Individual Contributor</span>
+      </div>
+    </div>
+
+    <div class="nav-hint">Klik card untuk contoh detail · Tekan → untuk lanjut</div>
+    <div class="progress">6 / 8</div>
+  </div>
+
+  <!-- 7. Great Time to Be Alive -->
+  <div class="slide slide-content">
+    <h2>Great Time to Be Alive</h2>
+    <ul>
+      <li>Kita bisa belajar hampir apa saja (dengan bantuan AI).</li>
+      <li>Kita bisa menciptakan hampir apa saja (dibatasi terutama oleh imajinasi dan kemampuan eksekusi).</li>
+      <li>Tantangan kompetensi masa depan bukan soal “menguasai semua tools”, tapi soal <strong>mindset + kemampuan belajar cepat + kemampuan menciptakan nilai</strong>.</li>
+    </ul>
+    <div class="nav-hint">Tekan → atau klik untuk lanjut</div>
+    <div class="progress">7 / 8</div>
+  </div>
+
+  <!-- 8. Closing -->
+  <div class="slide slide-content">
+    <h2>Closing – <span>Ajakan untuk Siap</span></h2>
+    <ul>
+      <li>Perubahan tidak akan berhenti.</li>
+      <li>Yang bisa kita lakukan: nyaman dengan ketidakpastian, terus belajar, dan temukan irisan antara kemampuan kita dengan kebutuhan era AI.</li>
+    </ul>
+    <div style="font-size: 1.6rem; margin-top: 40px; color: var(--gold); font-weight: 600;">
+      Change is constant.<br>Be comfortable with changes.
+    </div>
+    <div class="placeholder" style="margin-top: 30px;">[Placeholder: Call to Action spesifik untuk peserta webinar]</div>
+    <div class="nav-hint">Tekan ← untuk kembali</div>
+    <div class="progress">8 / 8</div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    let current = 0;
+
+    function showSlide(index) {
+      slides.forEach(s => s.classList.remove('active'));
+      slides[index].classList.add('active');
+      document.querySelectorAll('.progress').forEach(p => {
+        p.textContent = `${index + 1} / ${slides.length}`;
+      });
+      // Restart timeline animation on slide 3 (index 2)
+      if (index === 2) {
+        const timeline = document.querySelector('.timeline');
+        if (timeline) {
+          timeline.classList.remove('animate');
+          void timeline.offsetWidth;
+          timeline.classList.add('animate');
+        }
+      }
+    }
+
+    function next() {
+      if (current < slides.length - 1) {
+        current++;
+        showSlide(current);
+      }
+    }
+    function prev() {
+      if (current > 0) {
+        current--;
+        showSlide(current);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') next();
+      if (e.key === 'ArrowLeft') prev();
+    });
+    document.addEventListener('click', next);
+
+    // Ikigai modal
+    const modal = document.getElementById('ikigai-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalContent = document.getElementById('modal-content');
+    const closeModal = document.getElementById('close-modal');
+
+    document.querySelectorAll('.ikigai-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        e.stopPropagation();
+        modalTitle.textContent = card.dataset.title;
+        modalContent.textContent = card.dataset.content;
+        modal.style.display = 'flex';
+      });
+    });
+
+    // Revolution cards modal (reuse same modal)
+    document.querySelectorAll('.rev-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        e.stopPropagation();
+        modalTitle.textContent = card.dataset.title;
+        modalContent.textContent = card.dataset.content;
+        modal.style.display = 'flex';
+      });
+    });
+
+    // Example cards (slide 6)
+    document.querySelectorAll('.example-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        e.stopPropagation();
+        modalTitle.textContent = card.dataset.title;
+        modalContent.textContent = card.dataset.content;
+        // Add link if exists
+        const existingLink = modal.querySelector('.modal-link');
+        if (existingLink) existingLink.remove();
+        if (card.dataset.link) {
+          const btn = document.createElement('button');
+          btn.className = 'modal-link';
+          btn.textContent = 'Buka contoh jobs';
+          btn.style.cssText = 'margin-top:18px; padding:10px 18px; background:var(--gold); color:#0f1520; border:none; border-radius:8px; font-weight:600; cursor:pointer; font-size:0.9rem;';
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            window.open(card.dataset.link, '_blank');
+          });
+          modalContent.parentNode.appendChild(btn);
+        }
+        modal.style.display = 'flex';
+      });
+    });
+
+    const modalBox = modal.querySelector('div');
+    if (modalBox) {
+      modalBox.addEventListener('click', (e) => e.stopPropagation());
+    }
+
+    function hideModal() {
+      modal.style.display = 'none';
+      const link = modal.querySelector('.modal-link');
+      if (link) link.remove();
+    }
+
+    closeModal.addEventListener('click', (e) => {
+      e.stopPropagation();
+      hideModal();
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) hideModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') hideModal();
+    });
+  </script>
+</body>
+</html>
