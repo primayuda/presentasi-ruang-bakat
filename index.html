@@ -188,7 +188,7 @@
     font-weight: 600;
   }
   .example-card span {
-    font-size: 0.78rem;
+    font-size: 0.9rem;
     color: #aaa;
   }
   .rev-card strong {
@@ -199,7 +199,7 @@
     font-weight: 600;
   }
   .rev-card p {
-    font-size: 0.85rem;
+    font-size: 0.95rem;
     color: #ddd;
     line-height: 1.45;
   }
@@ -376,7 +376,7 @@
     border: 1px solid rgba(255,255,255,0.12);
     border-radius: 10px;
     padding: 14px 16px;
-    min-width: 190px;
+    min-width: 150px;
     cursor: pointer;
     transition: background 0.2s;
     text-align: left;
@@ -391,6 +391,96 @@
     margin-bottom: 10px;
   }
   .ikigai-card strong { display: block; font-size: 0.95rem; color: #fff; font-weight: 500; }
+
+  /* Ikigai card sublines (visible without clicking) */
+  .ikigai-card .sub { display: block; font-size: 0.85rem; color: #aaa; margin-top: 4px; }
+
+  /* Competency slide */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    width: 100%;
+    max-width: 1100px;
+  }
+  .comp-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: clamp(170px, 28vh, 330px);
+    padding: 24px 28px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(230,181,51,0.25);
+    border-radius: 14px;
+    text-align: left;
+  }
+  .comp-head { display: flex; align-items: center; gap: 16px; }
+  .comp-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    background: rgba(230,181,51,0.12);
+    border: 1px solid rgba(230,181,51,0.35);
+    border-radius: 50%;
+  }
+  .comp-icon svg { width: 28px; height: 28px; }
+  .comp-head strong { color: var(--gold); font-size: 1.55rem; font-weight: 600; }
+  .comp-desc { font-size: 1.2rem; color: #e6e6e6; line-height: 1.5; }
+  .comp-tip {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 1.05rem;
+    color: #bbb;
+    line-height: 1.45;
+  }
+  .comp-tip b { color: var(--gold); font-weight: 600; }
+  @media (min-height: 1000px) {
+    .comp-grid { max-width: 1300px; gap: 28px; }
+    .comp-card { min-height: 340px; padding: 34px 40px; gap: 18px; }
+    .comp-icon { width: 76px; height: 76px; }
+    .comp-icon svg { width: 38px; height: 38px; }
+    .comp-head { gap: 22px; }
+    .comp-head strong { font-size: 2rem; }
+    .comp-desc { font-size: 1.5rem; }
+    .comp-tip { font-size: 1.25rem; padding-top: 18px; }
+  }
+  @media (max-height: 800px) {
+    .comp-card { gap: 10px; padding: 16px 22px; }
+    .comp-icon { width: 44px; height: 44px; }
+    .comp-icon svg { width: 22px; height: 22px; }
+    .comp-head strong { font-size: 1.3rem; }
+    .comp-desc { font-size: 1.05rem; }
+    .comp-tip { padding-top: 10px; font-size: 0.95rem; }
+  }
+
+  /* From -> To contrast (slide: Apa yang Berubah) */
+  .from-to {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 24px;
+    max-width: 900px;
+    width: 100%;
+    text-align: left;
+  }
+  .ft-head { color: var(--gold); font-size: 0.95rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+  .ft-from, .ft-to { padding: 14px 18px; border-radius: 10px; font-size: 1.2rem; line-height: 1.45; }
+  .ft-from { background: rgba(255,255,255,0.04); color: #aaa; }
+  .ft-to { background: rgba(230,181,51,0.08); border-left: 3px solid var(--gold); color: #fff; }
+
+  /* Presenter mode: press H to hide navigation hints, arrows and counter */
+  body.hide-ui .nav-hint, body.hide-ui .progress, body.hide-ui .slide-nav { display: none; }
+
+  /* Closing slide: tighter spacing on short screens so the CTA clears the arrow bar */
+  @media (max-height: 800px) {
+    .closing-tagline { margin-top: 20px !important; font-size: 1.35rem !important; }
+    .cta-row { margin-top: 16px !important; gap: 26px !important; }
+    .cta-qr { width: 118px !important; height: 118px !important; }
+  }
 
   /* Thank you slide */
   .thanks-links { margin-top: 36px; font-size: 1.35rem; line-height: 2.1; color: #ddd; }
@@ -423,14 +513,14 @@
     </div>
     <div class="nav-hint">Tekan → atau klik untuk mulai</div>
     <div class="copyright">© primayuda.dev</div>
-    <div class="progress">1 / 10</div>
+    <div class="progress">1 / 12</div>
   </div>
 
   <!-- 2. Tentang Saya (profile) -->
   <div class="slide slide-content" style="justify-content: flex-start; padding-top: 50px;">
     <img src="logo-light.png" alt="Ruang Bakat" class="logo">
     <h2 style="margin-bottom: 18px;">Tentang <span>Saya</span></h2>
-    <div class="speaker-name">APRITA PRIMAYUDA</div>
+    <div class="speaker-name">APRITA PRIMAYUDA (PRIMA)</div>
     <div class="speaker-role" style="margin-bottom: 30px;">Service Delivery Leader &amp; Dive Center Owner</div>
     <ul style="margin-bottom: 10px;">
       <li>20+ tahun memimpin service delivery untuk enterprise IT, telekomunikasi, dan cybersecurity di Indonesia.</li>
@@ -440,7 +530,7 @@
       <li>Mentor di <strong>Ruang Bakat</strong>.</li>
     </ul>
     <div class="nav-hint">Tekan → atau klik untuk lanjut</div>
-    <div class="progress">2 / 10</div>
+    <div class="progress">2 / 12</div>
   </div>
 
   <!-- 3. Opening -->
@@ -459,13 +549,13 @@
       <p class="l4">Berubah adalah fitrah — karena alam semesta sendiri selalu dalam gerak.</p>
     </div>
     <div class="nav-hint">Tekan → atau klik untuk lanjut</div>
-    <div class="progress">3 / 10</div>
+    <div class="progress">3 / 12</div>
   </div>
 
   <!-- 3. Empat Revolusi -->
   <div class="slide slide-content" style="justify-content: flex-start; padding-top: 50px;">
     <img src="logo-light.png" alt="Ruang Bakat" class="logo">
-    <h2 style="margin-bottom: 30px;">Empat Revolusi yang Mengubah<br><span>Cara Kita Hidup & Bekerja</span></h2>
+    <h2 style="margin-bottom: 30px;">Empat revolusi mengubah cara kita bekerja,<br><span>dan kini kita ada di revolusi AI</span></h2>
     
     <div class="timeline">
       <div class="timeline-line"></div>
@@ -499,53 +589,63 @@
     </div>
 
     <div class="nav-hint">Klik card untuk penjelasan · Tekan → untuk lanjut</div>
-    <div class="progress">4 / 10</div>
+    <div class="progress">4 / 12</div>
   </div>
 
 <!-- 5. Ikigai -->
   <div class="slide slide-content" style="justify-content: flex-start; padding-top: 40px;">
     <img src="logo-light.png" alt="Ruang Bakat" class="logo">
     <h2 style="margin-bottom: 20px;">Ikigai sebagai Kompas<br><span>di Tengah Perubahan</span></h2>
-    <img src="ikigai-instagram.png" alt="Ikigai Diagram" style="max-width: 82%; max-height: 52vh; border-radius: 12px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); margin-bottom: 22px;">
+    <img src="ikigai-instagram.png" alt="Ikigai Diagram" style="max-width: 78%; max-height: 44vh; border-radius: 12px; box-shadow: 0 10px 32px rgba(0,0,0,0.45); margin-bottom: 22px;">
     
-    <div class="ikigai-cards" style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; max-width: 960px;">
+    <div class="ikigai-cards" style="display: flex; gap: 12px; flex-wrap: nowrap; justify-content: center; max-width: 1080px;">
       <div class="ikigai-card" data-title="What you love to do" data-content="Aktivitas yang membuatmu merasa hidup. Di era AI, ini menjadi bahan bakar untuk terus belajar dan beradaptasi.">
         <div class="card-color" style="background:#f8c8d4;"></div>
         <strong>What you love to do</strong>
+        <span class="sub">Aktivitas yang membuatmu merasa hidup</span>
       </div>
       <div class="ikigai-card" data-title="What you’re good at" data-content="Kekuatan dan keterampilanmu. Di Intelligence Revolution, kemampuan berpikir, problem-solving, dan belajar cepat semakin bernilai.">
         <div class="card-color" style="background:#a8d5ba;"></div>
         <strong>What you’re good at</strong>
+        <span class="sub">Kekuatan dan keterampilanmu</span>
       </div>
       <div class="ikigai-card" data-title="What the world needs" data-content="Kontribusi yang bisa kamu berikan. Perusahaan dan remote job global semakin butuh individual contributor yang menciptakan nilai.">
         <div class="card-color" style="background:#a0c4e8;"></div>
         <strong>What the world needs</strong>
+        <span class="sub">Kontribusi yang bisa kamu berikan</span>
       </div>
       <div class="ikigai-card" data-title="What you can make money doing" data-content="Cara yang berkelanjutan untuk menghasilkan. Peluang remote job membuka ruang lebih besar untuk mendapatkan penghasilan dari irisan kompetensi ini.">
         <div class="card-color" style="background:#e8d5a3;"></div>
         <strong>What you can make money doing</strong>
+        <span class="sub">Cara yang berkelanjutan untuk menghasilkan</span>
       </div>
     </div>
 
     <div class="nav-hint">Klik card untuk detail · Tekan → untuk lanjut</div>
-    <div class="progress">5 / 10</div>
+    <div class="progress">5 / 12</div>
   </div>
 
   <!-- 4. Apa yang Berubah -->
   <div class="slide slide-content" style="position: relative; overflow: hidden; padding: 0;">
     <img src="logo-light.png" alt="Ruang Bakat" class="logo">
     <img src="slide4-ai-work.jpg" alt="AI and Work" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.38; z-index: 0;">
-    <div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 70px 90px; text-align: center; background: linear-gradient(to bottom, rgba(15,21,32,0.45), rgba(15,21,32,0.82));">
-      <h2 style="margin-bottom: 36px; font-size: 2.7rem;">Apa yang Berubah di Era<br><span>Intelligence Revolution?</span></h2>
-      <ul style="font-size: 1.4rem; text-align: left; max-width: 780px; line-height: 1.75;">
-        <li>Pekerjaan rutin semakin diambil alih AI — yang tersisa adalah pekerjaan yang butuh penilaian, kreativitas, dan keputusan.</li>
-        <li>Skill yang paling berharga bergeser: dari “bisa mengoperasikan tools” menjadi “bisa berpikir, beradaptasi, dan menciptakan nilai”.</li>
-        <li>Perusahaan semakin mencari <strong>individual contributor</strong> yang bisa bekerja mandiri dan fokus pada hasil.</li>
-        <li><strong>Personal branding</strong> menjadi sangat penting — di era remote & AI, orang harus bisa menunjukkan keunikan dan hasil kerjanya secara jelas.</li>
-      </ul>
+    <div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; height: 100%; padding: 96px 90px 70px; text-align: center; background: linear-gradient(to bottom, rgba(15,21,32,0.45), rgba(15,21,32,0.82));">
+      <h2 style="margin-bottom: 36px; font-size: 2.7rem;">Di era AI, nilai kerja bergeser<br><span>dari menguasai tools ke berpikir dan menciptakan nilai</span></h2>
+      <div class="from-to">
+        <div class="ft-head">Dari</div>
+        <div class="ft-head">Ke</div>
+        <div class="ft-from">Pekerjaan rutin</div>
+        <div class="ft-to">Pekerjaan yang butuh penilaian, kreativitas, dan keputusan</div>
+        <div class="ft-from">Menguasai tools</div>
+        <div class="ft-to">Berpikir, beradaptasi, dan menciptakan nilai</div>
+        <div class="ft-from">Bekerja di dalam struktur kaku</div>
+        <div class="ft-to">Individual contributor yang mandiri dan fokus pada hasil</div>
+        <div class="ft-from">Keunikan tidak terlihat</div>
+        <div class="ft-to">Personal branding: tunjukkan keunikan dan hasil kerja secara jelas</div>
+      </div>
     </div>
     <div class="nav-hint" style="z-index: 2;">Tekan → atau klik untuk lanjut</div>
-    <div class="progress" style="z-index: 2;">6 / 10</div>
+    <div class="progress" style="z-index: 2;">6 / 12</div>
   </div>
 
   <!-- Modal for Ikigai cards -->
@@ -557,10 +657,53 @@
     </div>
   </div>
 
-  <!-- 6. Individual Contributor -->
+  <!-- New: Kompetensi yang perlu disiapkan -->
   <div class="slide slide-content" style="justify-content: flex-start; padding-top: 50px;">
     <img src="logo-light.png" alt="Ruang Bakat" class="logo">
-    <h2 style="margin-bottom: 24px;">Everybody Can Be an<br><span>Entrepreneur / Individual Contributor</span></h2>
+    <h2 style="margin-bottom: 14px;">Kompetensi yang <span>Perlu Disiapkan</span></h2>
+    <p style="font-size: 1.25rem; color: #ccc; margin-bottom: 28px;">Mindset, kemampuan belajar cepat, dan kemampuan menciptakan nilai.</p>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <div class="comp-head">
+          <div class="comp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></div>
+          <strong>Adaptasi</strong>
+        </div>
+        <div class="comp-desc">Nyaman dengan perubahan dan cepat menyesuaikan diri.</div>
+        <div class="comp-tip"><b>Latih:</b> coba satu hal baru di luar zona nyaman tiap bulan.</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-head">
+          <div class="comp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+          <strong>Berpikir Kritis</strong>
+        </div>
+        <div class="comp-desc">Menilai, memutuskan, dan tidak hanya mengikuti tools.</div>
+        <div class="comp-tip"><b>Latih:</b> tanyakan "kenapa" dan cek hasil AI sebelum dipakai.</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-head">
+          <div class="comp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+          <strong>Belajar Cepat</strong>
+        </div>
+        <div class="comp-desc">Terus belajar hal baru, dengan bantuan AI bila perlu.</div>
+        <div class="comp-tip"><b>Latih:</b> belajar sambil praktik, pakai AI sebagai tutor.</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-head">
+          <div class="comp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg></div>
+          <strong>Menciptakan Nilai</strong>
+        </div>
+        <div class="comp-desc">Fokus pada hasil yang berdampak bagi orang lain.</div>
+        <div class="comp-tip"><b>Latih:</b> bangun portofolio proyek nyata yang hasilnya terlihat.</div>
+      </div>
+    </div>
+    <div class="nav-hint">Tekan → atau klik untuk lanjut</div>
+    <div class="progress">7 / 12</div>
+  </div>
+
+  <!-- 6. Individual Contributor -->
+  <div class="slide slide-content" style="justify-content: flex-start; padding-top: 96px;">
+    <img src="logo-light.png" alt="Ruang Bakat" class="logo">
+    <h2 style="margin-bottom: 24px;">The Line Between Employee and Entrepreneur Is Fading,<br><span>So Everyone Can Be an Individual Contributor</span></h2>
     <ul style="margin-bottom: 18px; line-height: 1.65;">
       <li>Batas antara karyawan dan entrepreneur semakin tipis.</li>
       <li>Perusahaan membutuhkan orang yang bisa bekerja seperti entrepreneur: mandiri, proaktif, dan fokus pada hasil.</li>
@@ -572,21 +715,9 @@
         <strong>Freelance Product Designer</strong>
         <span>Remote · Individual Contributor</span>
       </div>
-      <div class="example-card" data-title="Independent Data Analyst" data-content="Data analyst yang bekerja sebagai contractor atau fractional role. Banyak posisi remote di Upwork dan platform freelance lainnya. Mereka membantu beberapa perusahaan sekaligus, fokus pada insight yang bisa ditindaklanjuti." data-link="https://realanalystjobs.com/jobs/freelance-data-analyst-jobs">
-        <strong>Independent Data Analyst</strong>
-        <span>Remote · Multi-client</span>
-      </div>
       <div class="example-card" data-title="AI Automation Specialist" data-content="Orang yang membantu bisnis mengotomatisasi proses menggunakan AI tools (n8n, Zapier, Make, Claude). Contoh nyata bisa dilihat di Himalayas. Dinilai dari efisiensi yang berhasil diciptakan." data-link="https://remoteai.io/find-work/ai-automation-specialist">
         <strong>AI Automation Specialist</strong>
         <span>Remote · High-value output</span>
-      </div>
-      <div class="example-card" data-title="Freelance Content Writer" data-content="Penulis konten yang bekerja sebagai individual contributor untuk berbagai klien global. Banyak posisi remote di Content Writing Jobs, WritersWeekly, dan platform freelance. Dinilai dari kualitas tulisan dan kemampuan memenuhi deadline." data-link="https://contentwritingjobs.com/">
-        <strong>Freelance Content Writer</strong>
-        <span>Remote · Multi-client</span>
-      </div>
-      <div class="example-card" data-title="Remote Software Engineer (Contractor)" data-content="Software engineer yang bekerja sebagai contractor atau fractional role untuk startup dan perusahaan global. Banyak posisi remote di We Work Remotely. Fokus pada delivery fitur, bukan jam kerja." data-link="https://www.freelancermap.com/projects?query=software+engineer&workplace=remote">
-        <strong>Remote Software Engineer</strong>
-        <span>Remote · Contractor</span>
       </div>
       <div class="example-card" data-title="Customer Success Manager" data-content="CSM yang bekerja remote sebagai individual contributor, fokus pada retensi dan ekspansi pelanggan. Banyak posisi worldwide di TrulyRemoteWork dan WantRemote. Dinilai dari hasil (churn reduction, expansion revenue), bukan kehadiran." data-link="https://trulyremotework.com/remote-customer-success-jobs-worldwide">
         <strong>Customer Success Manager</strong>
@@ -594,37 +725,46 @@
       </div>
     </div>
 
+    <div style="margin-top: 22px; font-size: 1.05rem; color: #ccc;">Contoh job role lainnya ada di <strong style="color: var(--gold);">Lampiran (slide 12)</strong></div>
     <div class="nav-hint">Klik card untuk contoh detail · Tekan → untuk lanjut</div>
-    <div class="progress">7 / 10</div>
+    <div class="progress">8 / 12</div>
   </div>
 
   <!-- 7. Great Time to Be Alive -->
   <div class="slide slide-content">
     <img src="logo-light.png" alt="Ruang Bakat" class="logo">
-    <h2>Great Time to Be Alive</h2>
+    <h2>Great Time to Be Alive<br><span>We Can Learn and Create Almost Anything</span></h2>
     <ul>
       <li>Kita bisa belajar hampir apa saja (dengan bantuan AI).</li>
       <li>Kita bisa menciptakan hampir apa saja (dibatasi terutama oleh imajinasi dan kemampuan eksekusi).</li>
       <li>Tantangan kompetensi masa depan bukan soal “menguasai semua tools”, tapi soal <strong>mindset + kemampuan belajar cepat + kemampuan menciptakan nilai</strong>.</li>
     </ul>
     <div class="nav-hint">Tekan → atau klik untuk lanjut</div>
-    <div class="progress">8 / 10</div>
+    <div class="progress">9 / 12</div>
   </div>
 
   <!-- 8. Closing -->
   <div class="slide slide-content">
     <img src="logo-light.png" alt="Ruang Bakat" class="logo">
-    <h2>Closing – <span>Ajakan untuk Siap</span></h2>
+    <h2>Perubahan tidak akan berhenti,<br><span>mulai temukan irisan kemampuanmu</span></h2>
     <ul>
       <li>Perubahan tidak akan berhenti.</li>
       <li>Yang bisa kita lakukan: nyaman dengan ketidakpastian, terus belajar, dan temukan irisan antara kemampuan kita dengan kebutuhan era AI.</li>
     </ul>
-    <div style="font-size: 1.6rem; margin-top: 40px; color: var(--gold); font-weight: 600;">
+    <div class="closing-tagline" style="font-size: 1.6rem; margin-top: 40px; color: var(--gold); font-weight: 600;">
       Change is constant.<br>Be comfortable with changes.
     </div>
-    <div class="placeholder" style="margin-top: 30px;">[Placeholder: Call to Action spesifik untuk peserta webinar]</div>
+    <div class="cta-row" style="display: flex; align-items: center; gap: 36px; margin-top: 30px; text-align: left;">
+      <img src="qr-ruang-karier.svg" alt="QR code ke ruangbakat.id/layanan?layanan=karier" class="cta-qr" style="width: 150px; height: 150px; flex-shrink: 0; background: #fff; padding: 8px; border-radius: 10px;">
+      <div>
+        <div style="font-size: 1.35rem; font-weight: 600; color: #fff;">Langkah berikutnya: kenali Potensi Unik-mu</div>
+        <div style="font-size: 1.05rem; color: #ccc; margin-top: 6px;">Mulai Talent Discovery untuk memetakan kekuatan dan arah karier-mu.</div>
+        <div style="margin-top: 14px; font-size: 1.1rem;"><a class="thanks-link" href="https://ruangbakat.id/layanan?layanan=karier" target="_blank" rel="noopener">ruangbakat.id/layanan?layanan=karier</a></div>
+        <div style="margin-top: 6px; font-size: 1rem;"><a class="thanks-link" href="https://wa.me/6281233983702?text=Halo%20Ruang%20Bakat%2C%20saya%20mau%20konsultasi%20paket%20%26%20harga" target="_blank" rel="noopener">Konsultasi via WhatsApp</a></div>
+      </div>
+    </div>
     <div class="nav-hint">Tekan ← untuk kembali</div>
-    <div class="progress">9 / 10</div>
+    <div class="progress">10 / 12</div>
   </div>
 
   <!-- 9. Thank You -->
@@ -637,7 +777,29 @@
       <div>🌐 <a class="thanks-link" href="https://primayuda.dev" target="_blank" rel="noopener">primayuda.dev</a></div>
     </div>
     <div class="nav-hint">Tekan ← untuk kembali</div>
-    <div class="progress">10 / 10</div>
+    <div class="progress">11 / 12</div>
+  </div>
+
+  <!-- 12. Lampiran: contoh peluang lainnya (untuk sesi Q&A) -->
+  <div class="slide slide-content" style="justify-content: center;">
+    <img src="logo-light.png" alt="Ruang Bakat" class="logo">
+    <h2 style="margin-bottom: 24px;">Lampiran: <span>Contoh Peluang Remote Job Lainnya</span></h2>
+    <div class="example-cards">
+      <div class="example-card" data-title="Independent Data Analyst" data-content="Data analyst yang bekerja sebagai contractor atau fractional role. Banyak posisi remote di Upwork dan platform freelance lainnya. Mereka membantu beberapa perusahaan sekaligus, fokus pada insight yang bisa ditindaklanjuti." data-link="https://realanalystjobs.com/jobs/freelance-data-analyst-jobs">
+        <strong>Independent Data Analyst</strong>
+        <span>Remote · Multi-client</span>
+      </div>
+      <div class="example-card" data-title="Freelance Content Writer" data-content="Penulis konten yang bekerja sebagai individual contributor untuk berbagai klien global. Banyak posisi remote di Content Writing Jobs, WritersWeekly, dan platform freelance. Dinilai dari kualitas tulisan dan kemampuan memenuhi deadline." data-link="https://contentwritingjobs.com/">
+        <strong>Freelance Content Writer</strong>
+        <span>Remote · Multi-client</span>
+      </div>
+      <div class="example-card" data-title="Remote Software Engineer (Contractor)" data-content="Software engineer yang bekerja sebagai contractor atau fractional role untuk startup dan perusahaan global. Banyak posisi remote di We Work Remotely. Fokus pada delivery fitur, bukan jam kerja." data-link="https://www.freelancermap.com/projects?query=software+engineer&workplace=remote">
+        <strong>Remote Software Engineer</strong>
+        <span>Remote · Contractor</span>
+      </div>
+    </div>
+    <div class="nav-hint">Klik card untuk contoh detail · Tekan ← untuk kembali</div>
+    <div class="progress">12 / 12</div>
   </div>
 
   <!-- Slide navigation arrows -->
@@ -693,6 +855,10 @@
       if (e.key === 'ArrowLeft') prev();
     });
     document.addEventListener('click', next);
+    // Press H to hide navigation hints, arrows and slide counter (presenter/screen-share mode)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'h' || e.key === 'H') document.body.classList.toggle('hide-ui');
+    });
 
     // Contact links on the Thank You slide: stop the click from reaching the
     // "click to advance" handler. The link's own action (mail app / new tab) still happens.
